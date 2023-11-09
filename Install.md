@@ -11,19 +11,19 @@
 假设此时你已经完成了 `Docker` 的安装，那么输入 `docker ps` 应该会有类似如下的内容
 
 
-```bash
+```shell
 CONTAINER ID   IMAGE                 COMMAND                  CREATED       STATUS        PORTS                                NAMES
 ```
 
 之后任意选取一个位置，进行源码的同步，请先确保本地已经有 `git` 工具，对于常见的 `Linux` 发行版，`git` 工具都能很轻松的通过包管理工具安装，例如对 `Debian` 系，可以使用 `sudo apt-get install git -y` 来完成安装
 
-```bash
+```shell
 git clone https://github.com/RTS-SYSU/llvmta.git
 ```
 
 这步视网络情况而定，需要一定的时间，待完成后，进入到 `llvmta` 源码目录，执行如下命令
 
-```bash
+```shell
 docker build -t llvmtadocker:latest < .devcontainer/Dockerfile
 ```
 
@@ -36,14 +36,14 @@ docker build -t llvmtadocker:latest < .devcontainer/Dockerfile
 
 待打包完成后，使用 `docker image ls`，应该能看到类似如下的结果
 
-```bash
+```shell
 REPOSITORY                       TAG       IMAGE ID       CREATED         SIZE
 llvmtadocker                     latest    12e79619b6c3   6 weeks ago     2.75GB
 ```
 
 之后，直接在 `llvmta` 源码目录下，执行如下命令，即可启动容器
 
-```bash
+```shell
 docker run -i -d \
 	-v `pwd`:/workspaces/llvmta:rw \
 	-v `pwd`/build:/workspaces/llvmta/build:rw \
@@ -64,7 +64,7 @@ docker run -i -d \
 
 在容器中，进入 `llvmta` 源码根目录，如果按照文档执行，那么应该是 `/workspaces/llvmta`，之后执行如下命令
 
-```bash
+```shell
 ./config.sh dev
 ```
 
@@ -72,7 +72,7 @@ docker run -i -d \
 
 这步完成后，进入 `build` 目录，使用如下指令（二选一）
 
-```bash
+```shell
 ninja -j4
 # 或者
 ninja -j`nproc`
